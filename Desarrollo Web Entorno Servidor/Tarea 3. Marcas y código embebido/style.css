@@ -1,0 +1,494 @@
+/* CONFIGURACIÓN GENERAL Y VARIABLES */
+:root {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #1d2939;
+    background: #f4f7fb;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+
+    /* Colores reutilizados en diferentes componentes */
+    --primary: #1769aa;
+    --primary-dark: #105487;
+    --text-muted: #667085;
+    --border: #e4e9f0;
+    --surface: #ffffff;
+}
+
+/* Facilita el cálculo de las dimensiones de los elementos */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-width: 320px;
+    line-height: 1.5;
+}
+
+/* Contenedor común para centrar y limitar el contenido */
+.container {
+    width: min(1120px, calc(100% - 40px));
+    margin: 0 auto;
+}
+
+/* CABECERA */
+.site-header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+
+/* Flexbox compartido por varios elementos */
+.header-content,
+.brand,
+.footer-content {
+    display: flex;
+    align-items: center;
+}
+
+.header-content {
+    min-height: 76px;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.brand {
+    gap: 11px;
+    color: inherit;
+    text-decoration: none;
+}
+
+.brand-mark {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    border-radius: 12px;
+    background: var(--primary);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.brand-name {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.6px;
+}
+
+/* Destaca una parte del nombre de la marca */
+.brand-name span {
+    color: var(--primary);
+}
+
+.header-tagline {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+/* CONTENIDO PRINCIPAL */
+.main-content {
+    padding-top: 48px;
+    padding-bottom: 64px;
+}
+
+.intro {
+    max-width: 690px;
+    margin-bottom: 32px;
+}
+
+/* Clase reutilizada para los pequeños títulos superiores */
+.eyebrow {
+    margin: 0 0 7px;
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+}
+
+.intro h1 {
+    margin: 0 0 10px;
+    color: #172b4d;
+    font-size: clamp(30px, 5vw, 42px);
+    line-height: 1.15;
+    letter-spacing: -1.2px;
+}
+
+.intro > p:last-child {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 16px;
+}
+
+/* PANELES Y ENCABEZADOS DE SECCIÓN */
+/* Clase reutilizada en catálogo, formulario y presupuesto */
+.panel {
+    padding: 28px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+    box-shadow: 0 8px 28px rgb(23 43 77 / 5%);
+}
+
+.section-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.section-heading h2,
+.budget-section h2 {
+    margin: 0;
+    color: #172b4d;
+    font-size: 23px;
+    letter-spacing: -0.5px;
+}
+
+.section-note {
+    padding: 6px 10px;
+    border-radius: 20px;
+    background: #edf5fc;
+    color: var(--primary-dark);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* CATÁLOGO DE SERVICIOS */
+.service-list {
+    display: grid;
+    gap: 10px;
+}
+
+.service-card {
+    display: grid;
+    grid-template-columns: 52px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 16px;
+    padding: 15px 16px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+}
+
+.service-code {
+    display: grid;
+    width: 48px;
+    height: 38px;
+    place-items: center;
+    border-radius: 8px;
+    background: #edf5fc;
+    color: var(--primary-dark);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.service-info h3 {
+    margin: 0 0 3px;
+    color: #253858;
+    font-size: 15px;
+}
+
+.service-info p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.service-price {
+    margin: 0;
+    color: #172b4d;
+    font-size: 18px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.service-price span {
+    color: var(--primary);
+}
+
+/* FORMULARIO Y DISTRIBUCIÓN DEL PRESUPUESTO */
+.request-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(260px, 0.9fr);
+    align-items: start;
+    gap: 22px;
+    margin-top: 24px;
+}
+
+.form-section .section-heading {
+    margin-bottom: 24px;
+}
+
+/* Cuadrícula para distribuir los campos del formulario */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 19px 16px;
+}
+
+.form-field {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 7px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.form-field > label,
+.form-field legend {
+    color: #344054;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.required {
+    color: #d04444;
+}
+
+.optional {
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 400;
+}
+
+/* Estilos compartidos por los campos de entrada */
+input[type="text"],
+input[type="email"],
+input[type="number"],
+select,
+textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid #d0d5dd;
+    border-radius: 8px;
+    background: #fff;
+    color: #253858;
+    font: inherit;
+    font-size: 14px;
+}
+
+textarea {
+    min-height: 105px;
+    resize: vertical;
+}
+
+/* Resalta el campo que está seleccionado */
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--primary);
+    outline: 3px solid rgb(23 105 170 / 13%);
+}
+
+/* Permite que un campo ocupe todas las columnas */
+.full-width {
+    grid-column: 1 / -1;
+}
+
+.radio-options {
+    display: flex;
+    min-height: 44px;
+    align-items: center;
+    gap: 18px;
+}
+
+.radio-option {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #344054;
+    font-size: 14px;
+}
+
+.radio-option input {
+    accent-color: var(--primary);
+}
+
+.radio-option small {
+    color: var(--text-muted);
+}
+
+.form-help {
+    margin: 17px 0 14px;
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+/* Botón de envío */
+.submit-button {
+    display: flex;
+    width: 100%;
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--primary);
+    color: #fff;
+    cursor: pointer;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    transition: background 160ms ease;
+}
+
+.submit-button:hover {
+    background: var(--primary-dark);
+}
+
+/* ÁREA DEL PRESUPUESTO */
+.budget-section h2 {
+    margin-bottom: 20px;
+}
+
+.budget-placeholder {
+    display: flex;
+    min-height: 190px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    border: 1px dashed #cbd7e4;
+    border-radius: 11px;
+    background: #f8fafc;
+    text-align: center;
+}
+
+.budget-icon {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    margin-bottom: 12px;
+    place-items: center;
+    border-radius: 50%;
+    background: #e8f2fb;
+    color: var(--primary);
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.budget-placeholder p {
+    margin: 0 0 5px;
+    color: #344054;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.budget-placeholder > span:last-child {
+    max-width: 230px;
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+.budget-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin-top: 17px;
+    color: var(--text-muted);
+}
+
+.budget-notice > span {
+    color: var(--primary);
+    font-size: 17px;
+}
+
+.budget-notice p {
+    margin: 0;
+    font-size: 12px;
+}
+
+/* PIE DE PÁGINA */
+.site-footer {
+    border-top: 1px solid var(--border);
+    background: #fff;
+}
+
+.footer-content {
+    min-height: 68px;
+    justify-content: space-between;
+    gap: 16px;
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+.footer-content p {
+    margin: 0;
+}
+
+.footer-content strong {
+    color: #344054;
+}
+
+/* DISEÑO ADAPTABLE: TABLETS Y PANTALLAS PEQUEÑAS */
+@media (max-width: 760px) {
+    .request-layout {
+        grid-template-columns: 1fr;
+    }
+
+    /* El presupuesto aparece encima del formulario */
+    .budget-section {
+        order: -1;
+    }
+}
+
+/* DISEÑO ADAPTABLE: MÓVILES */
+@media (max-width: 560px) {
+    .container {
+        width: min(100% - 28px, 1120px);
+    }
+
+    .header-content {
+        min-height: 68px;
+    }
+
+    .header-tagline {
+        display: none;
+    }
+
+    .main-content {
+        padding-top: 34px;
+    }
+
+    .panel {
+        padding: 20px 16px;
+    }
+
+    /* Los servicios pasan a ocupar dos filas */
+    .service-card {
+        grid-template-columns: 45px minmax(0, 1fr);
+        gap: 10px 12px;
+    }
+
+    .service-code {
+        width: 43px;
+    }
+
+    .service-price {
+        grid-column: 2;
+        font-size: 16px;
+    }
+
+    /* Los campos del formulario se apilan */
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full-width {
+        grid-column: auto;
+    }
+
+    .footer-content {
+        align-items: flex-start;
+        flex-direction: column;
+        justify-content: center;
+        padding-top: 15px;
+        padding-bottom: 15px;
+    }
+}
