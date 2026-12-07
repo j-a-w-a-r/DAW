@@ -1,5 +1,155 @@
+<?php
+
+// Declaración del array multidimensional con los datos de cada servicio.
+
+$servicios = [
+
+    [
+        "codigo" => "S01",
+        "servicio" => "Diagnóstico y revisión.",
+        "precioPorEquipo" => 25
+    ],
+
+    [
+        "codigo" => "S02",
+        "servicio" => "Instalación y configuración de software.",
+        "precioPorEquipo" => 35
+    ],
+
+    [
+        "codigo" => "S03",
+        "servicio" => "Limpieza y optimización del equipo.",
+        "precioPorEquipo" => 40
+    ],
+
+    [
+        "codigo" => "S04",
+        "servicio" => "Eliminación de malware.",
+        "precioPorEquipo" => 50
+    ],
+
+    [
+        "codigo" => "S05",
+        "servicio" => "Copia de seguridad de datos.",
+        "precioPorEquipo" => 45
+    ]
+
+];
+
+// Definición de las funciones de cálculo para el presupuesto.
+
+function calcularImporteInicial($precio, $equipos)
+{
+
+    return $precio * $equipos;
+}
+
+function calcularDescuento($importeInicial, $equipos)
+{
+
+    return ($equipos >= 5) ? $importeInicial * 0.10 : 0;
+}
+
+function calcularBaseImponible($importeInicial, $descuento, $suplemento)
+{
+
+    return $importeInicial - $descuento + $suplemento;
+}
+
+function calcularSuplemento($prioridad)
+{
+
+    return ($prioridad === "urgente") ? 20 : 0;
+}
+
+function calcularIVA($baseImponible)
+{
+
+    return $baseImponible * 0.21;
+}
+
+function calcularTotal($baseImponible, $iva)
+{
+
+    return $baseImponible + $iva;
+}
+
+// Comprobamos si el formulario se ha enviado.
+
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+
+    // Declaración de variables de campos del formulario.
+
+    $nombre = trim($_POST["nombre"] ?? "");
+    $email = trim($_POST["email"] ?? "");
+    $codigoServicio = $_POST["servicio"] ?? "";
+    $equipos = $_POST["equipos"] ?? "";
+    $prioridad = $_POST["prioridad"] ?? "";
+    $observaciones = trim($_POST["observaciones"] ?? "");
+
+    // Array para almacenar los errores de validación.
+
+    $errores = [];
+
+    // Validaciones de nombre y email.
+
+    if ($nombre === "") $errores[] = "El nombre del cliente es obligatorio.";
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) $errores[] = "Introduce un correo electrónico válido.";
+
+    // Validamos el servicio y recuperamos sus datos del catálogo.
+
+    $servicioSeleccionado = null;
+
+    foreach ($servicios as $servicio) {
+
+        if ($servicio["codigo"] === $codigoServicio) {
+
+            $servicioSeleccionado = $servicio;
+            break;
+        }
+    }
+
+    if ($servicioSeleccionado === null) {
+
+        $errores[] = "Selecciona un servicio válido.";
+    }
+
+    // Validamos que el número de equipos sea un entero entre 1 y 10.
+
+    if (filter_var($equipos, FILTER_VALIDATE_INT) === false || $equipos < 1 || $equipos > 10) {
+
+        $errores[] = "El número de equipos debe ser entre 1 y 10.";
+    }
+
+    // Validamos que la prioridad sea normal o urgente.
+
+    if ($prioridad !== "normal" && $prioridad !== "urgente") {
+
+        $errores[] = "Selecciona una prioridad válida.";
+    }
+
+    // Comprobamos si no hay errores de validación.
+
+    if (empty($errores)) {
+
+        /* Llamada a las funciones para calcular:
+         * importe, descuento, suplemento, base imponible, IVA y total.
+         */
+
+        $importeInicial = calcularImporteInicial($servicioSeleccionado["precioPorEquipo"], $equipos);
+        $descuento = calcularDescuento($importeInicial, $equipos);
+        $suplemento = calcularSuplemento($prioridad);
+        $baseImponible = calcularBaseImponible($importeInicial, $descuento, $suplemento);
+        $iva = calcularIVA($baseImponible);
+
+        $total = calcularTotal($baseImponible, $iva);
+    }
+}
+
+?>
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,6 +157,7 @@
     <title>TecnoAsistencia | Servicios informáticos</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
     <!-- CABECERA: identidad y eslogan de la empresa -->
@@ -42,55 +193,20 @@
 
             <div class="service-list">
 
-                <!-- Servicio S01 -->
-                <article class="service-card">
-                    <span class="service-code">S01</span>
-                    <div class="service-info">
-                        <h3>Diagnóstico y revisión</h3>
-                        <p>Evaluación del estado del equipo y detección de posibles problemas.</p>
-                    </div>
-                    <p class="service-price">25,00 <span>€</span></p>
-                </article>
+                <!-- Servicios, generados dinámicamente en PHP-->
 
-                <!-- Servicio S02 -->
-                <article class="service-card">
-                    <span class="service-code">S02</span>
-                    <div class="service-info">
-                        <h3>Instalación y configuración de software</h3>
-                        <p>Instalación y puesta a punto de programas y aplicaciones.</p>
-                    </div>
-                    <p class="service-price">35,00 <span>€</span></p>
-                </article>
+                <?php foreach ($servicios as $servicio): ?>
 
-                <!-- Servicio S03 -->
-                <article class="service-card">
-                    <span class="service-code">S03</span>
-                    <div class="service-info">
-                        <h3>Limpieza y optimización del equipo</h3>
-                        <p>Mejora del rendimiento y mantenimiento del sistema.</p>
-                    </div>
-                    <p class="service-price">40,00 <span>€</span></p>
-                </article>
+                    <article class="service-card">
+                        <span class="service-code"><?= $servicio["codigo"] ?></span>
+                        <div class="service-info">
+                            <h3><?= $servicio["servicio"] ?></h3>
+                            <p>Consulta las características de este servicio informático.</p>
+                        </div>
+                        <p class="service-price"><?= number_format($servicio["precioPorEquipo"], 2, ",", ".") ?> <span>€</span></p>
+                    </article>
 
-                <!-- Servicio S04 -->
-                <article class="service-card">
-                    <span class="service-code">S04</span>
-                    <div class="service-info">
-                        <h3>Eliminación de malware</h3>
-                        <p>Detección y eliminación de software malicioso.</p>
-                    </div>
-                    <p class="service-price">50,00 <span>€</span></p>
-                </article>
-
-                <!-- Servicio S05 -->
-                <article class="service-card">
-                    <span class="service-code">S05</span>
-                    <div class="service-info">
-                        <h3>Copia de seguridad de datos</h3>
-                        <p>Protección de tus archivos mediante una copia de seguridad.</p>
-                    </div>
-                    <p class="service-price">45,00 <span>€</span></p>
-                </article>
+                <?php endforeach; ?>
 
             </div>
         </section>
@@ -108,7 +224,8 @@
                 </div>
 
                 <!-- Los datos se enviarán mediante POST a este mismo archivo -->
-                <form action="index.php" method="post">
+                <!-- Forzamos que no se valide por html -->
+                <form action="index.php" method="post" novalidate>
                     <div class="form-grid">
 
                         <!-- Datos del cliente -->
@@ -127,11 +244,15 @@
                             <label for="servicio">Servicio solicitado <span class="required">*</span></label>
                             <select id="servicio" name="servicio" required>
                                 <option value="" selected disabled>Selecciona un servicio</option>
-                                <option value="S01">S01 · Diagnóstico y revisión</option>
-                                <option value="S02">S02 · Instalación y configuración de software</option>
-                                <option value="S03">S03 · Limpieza y optimización del equipo</option>
-                                <option value="S04">S04 · Eliminación de malware</option>
-                                <option value="S05">S05 · Copia de seguridad de datos</option>
+
+                                <?php foreach ($servicios as $servicio): ?>
+
+                                    <option value="<?= $servicio["codigo"] ?>">
+                                        <?= $servicio["codigo"] ?> - <?= $servicio["servicio"] ?>
+                                    </option>
+
+                                <?php endforeach; ?>
+
                             </select>
                         </div>
 
@@ -173,12 +294,62 @@
                 <p class="eyebrow">Tu solicitud</p>
                 <h2 id="budget-title">Presupuesto orientativo</h2>
 
-                <!-- Contenido provisional que posteriormente sustituirá PHP -->
-                <div class="budget-placeholder" aria-live="polite">
-                    <span class="budget-icon" aria-hidden="true">€</span>
-                    <p>El presupuesto aparecerá aquí.</p>
-                    <span>Completa el formulario para calcular el importe de tu servicio.</span>
-                </div>
+                <!-- Mostramos el contenido correspondiente al estado del formulario. -->
+                <?php if ($_SERVER["REQUEST_METHOD"] === "POST" && !empty($errores)): ?>
+
+                    <!-- Mostramos los errores de validación. -->
+                    <div class="budget-placeholder" aria-live="polite">
+                        <h3>No se ha podido generar el presupuesto</h3>
+
+                        <?php foreach ($errores as $error): ?>
+                            <p><?= htmlspecialchars($error, ENT_QUOTES, "UTF-8") ?></p>
+                        <?php endforeach; ?>
+                    </div>
+
+                <?php elseif ($_SERVER["REQUEST_METHOD"] === "POST" && empty($errores)): ?>
+
+                    <!-- Mostramos el presupuesto cuando todos los datos son válidos. -->
+
+                    <div class="budget-placeholder" aria-live="polite">
+
+                        <h3>Presupuesto generado correctamente</h3>
+
+                        <p>Cliente: <?= htmlspecialchars($nombre, ENT_QUOTES, "UTF-8") ?></p>
+                        <p>Correo electrónico: <?= htmlspecialchars($email, ENT_QUOTES, "UTF-8") ?></p>
+                        <p>Servicio: <?= htmlspecialchars($servicioSeleccionado["servicio"], ENT_QUOTES, "UTF-8") ?></p>
+                        <p>Precio por equipo: <?= number_format($servicioSeleccionado["precioPorEquipo"], 2, ",", ".") ?> €</p>
+                        <p>Número de equipos: <?= $equipos ?></p>
+                        <p>Prioridad: <?= htmlspecialchars($prioridad, ENT_QUOTES, "UTF-8") ?></p>
+
+                        <hr>
+
+                        <p>Importe inicial: <?= number_format($importeInicial, 2, ",", ".") ?> €</p>
+
+                        <?php if ($descuento > 0): ?>
+                            <p>Descuento (10 %): -<?= number_format($descuento, 2, ",", ".") ?> €</p>
+                        <?php endif; ?>
+
+                        <?php if ($suplemento > 0): ?>
+                            <p>Suplemento por urgencia: +<?= number_format($suplemento, 2, ",", ".") ?> €</p>
+                        <?php endif; ?>
+
+                        <p>Base imponible: <?= number_format($baseImponible, 2, ",", ".") ?> €</p>
+                        <p>IVA (21 %): <?= number_format($iva, 2, ",", ".") ?> €</p>
+
+                        <h3>Total: <?= number_format($total, 2, ",", ".") ?> €</h3>
+
+                    </div>
+
+                <?php else: ?>
+
+                    <!-- Contenido inicial antes de enviar el formulario. -->
+                    <div class="budget-placeholder" aria-live="polite">
+                        <span class="budget-icon" aria-hidden="true">€</span>
+                        <p>El presupuesto aparecerá aquí.</p>
+                        <span>Completa el formulario para calcular el importe de tu servicio.</span>
+                    </div>
+
+                <?php endif; ?>
 
                 <!-- Aviso sobre el carácter orientativo del presupuesto -->
                 <div class="budget-notice">
@@ -199,4 +370,5 @@
     </footer>
 
 </body>
+
 </html>
