@@ -33,7 +33,6 @@ Para facilitar la visualización de la ventana emergente en Safari, se utiliza `
 ## Tecnologías
 
 - **HTML5:** estructura y contenido de la página.
-- **CSS3:** presentación visual de la página.
 - **JavaScript:** interacción con el usuario, manipulación del documento y operaciones con objetos predefinidos.
 
 ## Objetivo académico
